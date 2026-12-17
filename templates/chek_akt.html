@@ -1,0 +1,67 @@
+<!doctype html>
+<html lang="ru">
+<head>
+  <meta charset="utf-8">
+  <title>Чек — Акт</title>
+  <style>
+    body { font-family: "DejaVu Sans", "Roboto", Arial, sans-serif; font-size: 11pt; color: #111; margin: 24px; }
+    .head { text-align: center; margin-bottom: 14px; }
+    h1 { font-size: 18pt; margin: 0 0 6px 0; }
+    .meta { margin: 4px 0; }
+    table { width: 100%; border-collapse: collapse; margin-top: 14px; }
+    th, td { border: 1px solid #333; padding: 6px 8px; text-align: left; vertical-align: top; }
+    th { background: #f2f2f2; }
+    .num { text-align: right; white-space: nowrap; }
+    .total-row td { font-weight: bold; background: #fafafa; }
+    .footer { margin-top: 18px; font-size: 9pt; color: #444; }
+  </style>
+</head>
+<body>
+  <div class="head">
+    <h1>ЧЕК / АКТ</h1>
+    <div class="meta">Документ № {{ invoice_id }} от {{ date }}</div>
+    <div class="meta">Контрагент: <strong>{{ company }}</strong></div>
+  </div>
+
+  <table>
+    <thead>
+      <tr>
+        <th style="width: 5%;">№</th>
+        <th>Наименование товара / услуги</th>
+        <th style="width: 14%;">Кол-во</th>
+        <th style="width: 18%;">Цена за ед.</th>
+        <th style="width: 18%;">Сумма</th>
+      </tr>
+    </thead>
+    <tbody>
+      <tr>
+        <td class="num">1</td>
+        <td>{{ item1 }}</td>
+        <td class="num">{{ qty1 }}</td>
+        <td class="num">{{ unit_price1 }}</td>
+        <td class="num">{{ line_total1 }}</td>
+      </tr>
+      <tr>
+        <td class="num">2</td>
+        <td>{{ item2 }}</td>
+        <td class="num">{{ qty2 }}</td>
+        <td class="num">{{ unit_price2 }}</td>
+        <td class="num">{{ line_total2 }}</td>
+      </tr>
+      <tr>
+        <td class="num">3</td>
+        <td>{{ item3 }}</td>
+        <td class="num">{{ qty3 }}</td>
+        <td class="num">{{ unit_price3 }}</td>
+        <td class="num">{{ line_total3 }}</td>
+      </tr>
+      <tr class="total-row">
+        <td colspan="4" class="num">Итого за всю покупку:</td>
+        <td class="num">{{ total }}</td>
+      </tr>
+    </tbody>
+  </table>
+
+  <div class="footer">Сформировано автоматически. Документ № {{ invoice_id }}.</div>
+</body>
+</html>
